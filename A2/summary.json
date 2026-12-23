@@ -1,149 +1,149 @@
 {
-  "commit": "8c103a774efaf8f44e8fed4b260c1814039251cf",
+  "commit": "b46b6928d77fb7915a6add845adf6eba6a76abe2",
   "cases": [
     {
       "case": "small",
-      "us": 4.8802,
-      "MBU": 1.5397254897260229,
-      "native_us": 187.39026666666666,
-      "native_e2e_us": 1326.6143333333334,
-      "e2e_us": 428.93,
-      "limit_us": 187.39026666666666,
+      "us": 4.915466666666666,
+      "MBU": 1.5281689331935464,
+      "native_us": 179.65566666666666,
+      "native_e2e_us": 1244.3466666666666,
+      "e2e_us": 389.27,
+      "limit_us": 179.65566666666666,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.5779,
-        "aiv_scalar_ratio": 0.4584666666666667,
-        "aiv_mte2_ratio": 0.22473333333333334,
-        "aiv_mte3_ratio": 0.1507
+        "aiv_vec_ratio": 0.5642666666666667,
+        "aiv_scalar_ratio": 0.4715,
+        "aiv_mte2_ratio": 0.2178,
+        "aiv_mte3_ratio": 0.14696666666666666
       }
     },
     {
       "case": "medium",
-      "us": 14.444266666666666,
-      "MBU": 0.8213969315409603,
-      "native_us": 360.2799333333333,
-      "native_e2e_us": 1307.048,
-      "e2e_us": 508.909,
-      "limit_us": 19.774127197265624,
+      "us": 11.585,
+      "MBU": 1.0237825843965793,
+      "native_us": 346.6804,
+      "native_e2e_us": 1279.0373333333334,
+      "e2e_us": 390.3546666666667,
+      "limit_us": 19.767535400390624,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
-        "_single_kernel"
+        "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.7666000000000001,
-        "aiv_scalar_ratio": 0.20013333333333333,
-        "aiv_mte2_ratio": 0.2832,
-        "aiv_mte3_ratio": 0.09893333333333333
+        "aiv_vec_ratio": 0.8448666666666667,
+        "aiv_scalar_ratio": 0.25303333333333333,
+        "aiv_mte2_ratio": 0.24233333333333332,
+        "aiv_mte3_ratio": 0.16233333333333333
       }
     },
     {
       "case": "large",
-      "us": 73.5514,
-      "MBU": 0.29842098435875924,
-      "native_us": 649.7864666666667,
-      "native_e2e_us": 1528.7386666666666,
-      "e2e_us": 443.2196666666667,
-      "limit_us": 36.582135314941404,
-      "passed": false,
+      "us": 35.901266666666665,
+      "MBU": 0.6111752127900852,
+      "native_us": 595.9668666666668,
+      "native_e2e_us": 1424.6326666666666,
+      "e2e_us": 403.4316666666667,
+      "limit_us": 36.56994049072266,
+      "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.9058666666666667,
-        "aiv_scalar_ratio": 0.4821333333333333,
-        "aiv_mte2_ratio": 0.4618333333333333,
-        "aiv_mte3_ratio": 0.23956666666666665
+        "aiv_vec_ratio": 0.8649,
+        "aiv_scalar_ratio": 0.4733,
+        "aiv_mte2_ratio": 0.42996666666666666,
+        "aiv_mte3_ratio": 0.6302666666666666
       }
     },
     {
       "case": "short_video",
-      "us": 7.076733333333333,
-      "MBU": 1.3412376314901648,
-      "native_us": 200.69446666666667,
-      "native_e2e_us": 1328.9226666666666,
-      "e2e_us": 438.122,
-      "limit_us": 15.8193017578125,
+      "us": 7.010066666666666,
+      "MBU": 1.3535416199828105,
+      "native_us": 199.828,
+      "native_e2e_us": 1327.748,
+      "e2e_us": 395.27566666666667,
+      "limit_us": 15.814028320312499,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.7046333333333333,
-        "aiv_scalar_ratio": 0.4704333333333333,
-        "aiv_mte2_ratio": 0.24476666666666666,
-        "aiv_mte3_ratio": 0.19756666666666667
+        "aiv_vec_ratio": 0.7042666666666666,
+        "aiv_scalar_ratio": 0.46093333333333336,
+        "aiv_mte2_ratio": 0.2609666666666667,
+        "aiv_mte3_ratio": 0.1983
       }
     },
     {
       "case": "large_video",
-      "us": 976.3955333333334,
-      "MBU": 0.8578818721308213,
-      "native_us": 2782.4004666666665,
-      "native_e2e_us": 3621.163,
-      "e2e_us": 1323.1783333333333,
-      "limit_us": 1396.053380126953,
+      "us": 972.5668666666667,
+      "MBU": 0.860971958082896,
+      "native_us": 2724.1654,
+      "native_e2e_us": 3521.8913333333335,
+      "e2e_us": 1294.395,
+      "limit_us": 1395.5879992675782,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.2755666666666667,
-        "aiv_scalar_ratio": 0.128,
-        "aiv_mte2_ratio": 0.6944666666666667,
-        "aiv_mte3_ratio": 0.9960666666666667
+        "aiv_vec_ratio": 0.27653333333333335,
+        "aiv_scalar_ratio": 0.12883333333333333,
+        "aiv_mte2_ratio": 0.6651333333333334,
+        "aiv_mte3_ratio": 0.996
       }
     },
     {
       "case": "multi_image",
-      "us": 21.643066666666666,
-      "MBU": 1.333924907807634,
-      "native_us": 768.5944666666667,
-      "native_e2e_us": 3606.2123333333334,
-      "e2e_us": 643.589,
-      "limit_us": 48.11704284667969,
+      "us": 21.431066666666666,
+      "MBU": 1.3466712662258362,
+      "native_us": 746.814,
+      "native_e2e_us": 3511.010333333333,
+      "e2e_us": 589.0296666666667,
+      "limit_us": 48.101002807617185,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_batch_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.8086666666666666,
-        "aiv_scalar_ratio": 0.25606666666666666,
-        "aiv_mte2_ratio": 0.33363333333333334,
-        "aiv_mte3_ratio": 0.2349
+        "aiv_vec_ratio": 0.8109333333333333,
+        "aiv_scalar_ratio": 0.2523,
+        "aiv_mte2_ratio": 0.33593333333333336,
+        "aiv_mte3_ratio": 0.2346
       }
     },
     {
       "case": "tail",
-      "us": 77.94046666666667,
-      "MBU": 0.5748073991256352,
-      "native_us": 720.2681333333334,
-      "native_e2e_us": 1587.6816666666666,
-      "e2e_us": 440.46166666666664,
-      "limit_us": 89.60151386260986,
+      "us": 64.49186666666667,
+      "MBU": 0.6944414033321515,
+      "native_us": 696.1822,
+      "native_e2e_us": 1523.6,
+      "e2e_us": 385.568,
+      "limit_us": 89.57164478302002,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.8974,
-        "aiv_scalar_ratio": 0.46490000000000004,
-        "aiv_mte2_ratio": 0.7643666666666666,
-        "aiv_mte3_ratio": 0.6188
+        "aiv_vec_ratio": 0.5933666666666666,
+        "aiv_scalar_ratio": 0.3679,
+        "aiv_mte2_ratio": 0.7696333333333334,
+        "aiv_mte3_ratio": 0.8542666666666666
       }
     }
   ],
-  "fill_GBs": 745.7016864966373,
-  "passed": 6,
+  "fill_GBs": 745.9503525011324,
+  "passed": 7,
   "integration": [
     {
       "dtype": "torch.float32",
@@ -175,11 +175,11 @@
       "skipped_cases": []
     },
     "developer": {
-      "tests": 90,
+      "tests": 97,
       "skipped": 1,
       "errors": 0,
       "failures": 0,
-      "passed": 89,
+      "passed": 96,
       "failed_cases": [],
       "skipped_cases": [
         "test_weight_on_noncurrent_npu"
@@ -225,6 +225,13 @@
       "(8, 32, 60, 128) 0 0",
       "(48, 64, 90, 512) 0 0",
       "(24, 96, 40, 256) 0 0"
+    ],
+    "batch_vs_single": [
+      "(48, 60, 80, 1000, 3) 0 0",
+      "(48, 32, 48, 1152, 1) 0 0",
+      "(12, 26, 20, 104, 4) 0 0",
+      "(8, 10, 12, 40, 2) 0 0",
+      "(12, 30, 12, 224, 1) 0 0"
     ]
   }
 }

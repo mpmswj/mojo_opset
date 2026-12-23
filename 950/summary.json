@@ -1,148 +1,148 @@
 {
-  "commit": "8c103a774efaf8f44e8fed4b260c1814039251cf",
+  "commit": "b46b6928d77fb7915a6add845adf6eba6a76abe2",
   "cases": [
     {
       "case": "small",
-      "us": 3.8002,
-      "MBU": 0.9331295988533499,
-      "native_us": 82.39413333333333,
-      "native_e2e_us": 272.2505,
-      "e2e_us": 103.29066666666667,
-      "limit_us": 82.39413333333333,
+      "us": 4.060466666666667,
+      "MBU": 0.8742665930566402,
+      "native_us": 82.28,
+      "native_e2e_us": 280.2035666666667,
+      "e2e_us": 106.4371,
+      "limit_us": 82.28,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_single_grid_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.6231666666666666,
-        "aiv_scalar_ratio": 0.3901,
+        "aiv_vec_ratio": 0.6057666666666667,
+        "aiv_scalar_ratio": 0.4104,
         "aiv_mte2_ratio": 0.0014666666666666667,
         "aiv_mte3_ratio": 0.00046666666666666666
       }
     },
     {
       "case": "medium",
-      "us": 8.8538,
-      "MBU": 0.6323919972921231,
-      "native_us": 132.4215,
-      "native_e2e_us": 312.77633333333335,
-      "e2e_us": 138.8297,
-      "limit_us": 9.331787109375,
+      "us": 8.769266666666665,
+      "MBU": 0.6391815201091147,
+      "native_us": 131.9631,
+      "native_e2e_us": 350.4156,
+      "e2e_us": 115.98326666666667,
+      "limit_us": 9.341921997070312,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_single_grid_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.8615333333333334,
-        "aiv_scalar_ratio": 0.14313333333333333,
+        "aiv_vec_ratio": 0.8663666666666666,
+        "aiv_scalar_ratio": 0.13913333333333333,
         "aiv_mte2_ratio": 0.001,
         "aiv_mte3_ratio": 0.0
       }
     },
     {
       "case": "large",
-      "us": 18.8846,
-      "MBU": 0.5485042675728504,
-      "native_us": 204.72206666666668,
-      "native_e2e_us": 375.47246666666666,
-      "e2e_us": 127.63603333333333,
-      "limit_us": 17.26380615234375,
+      "us": 19.1478,
+      "MBU": 0.5415522105280005,
+      "native_us": 213.02906666666667,
+      "native_e2e_us": 386.8808333333333,
+      "e2e_us": 127.995,
+      "limit_us": 17.28255569458008,
       "passed": false,
       "kernels": 30,
       "kernel_names": [
         "_single_grid_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.9377,
-        "aiv_scalar_ratio": 0.06576666666666667,
+        "aiv_vec_ratio": 0.9400333333333334,
+        "aiv_scalar_ratio": 0.06303333333333333,
         "aiv_mte2_ratio": 0.0,
         "aiv_mte3_ratio": 0.0
       }
     },
     {
       "case": "short_video",
-      "us": 5.068266666666667,
-      "MBU": 0.8837849519559612,
-      "native_us": 91.93673333333332,
-      "native_e2e_us": 299.88353333333333,
-      "e2e_us": 108.93043333333333,
-      "limit_us": 7.4654296875,
+      "us": 4.992999999999999,
+      "MBU": 0.8980818262755358,
+      "native_us": 91.79656666666666,
+      "native_e2e_us": 292.4193,
+      "e2e_us": 106.3767,
+      "limit_us": 7.47353759765625,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_single_grid_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.7285,
-        "aiv_scalar_ratio": 0.28563333333333335,
+        "aiv_vec_ratio": 0.7388666666666667,
+        "aiv_scalar_ratio": 0.27103333333333335,
         "aiv_mte2_ratio": 0.001,
         "aiv_mte3_ratio": 0.0
       }
     },
     {
       "case": "large_video",
-      "us": 448.29473333333334,
-      "MBU": 0.8817736916378192,
-      "native_us": 1102.4423,
-      "native_e2e_us": 1248.7441,
-      "e2e_us": 572.5519,
-      "limit_us": 658.824169921875,
+      "us": 447.56233333333336,
+      "MBU": 0.8841758707633985,
+      "native_us": 1104.2230666666667,
+      "native_e2e_us": 1253.8492,
+      "e2e_us": 564.2295,
+      "limit_us": 659.5396929931641,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_single_grid_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.9975666666666667,
-        "aiv_scalar_ratio": 0.0024333333333333334,
+        "aiv_vec_ratio": 0.9976666666666667,
+        "aiv_scalar_ratio": 0.0023,
         "aiv_mte2_ratio": 0.0,
         "aiv_mte3_ratio": 0.0
       }
     },
     {
       "case": "multi_image",
-      "us": 14.9473,
-      "MBU": 0.9114963357721796,
-      "native_us": 317.8202,
-      "native_e2e_us": 717.2431,
-      "e2e_us": 229.1756,
-      "limit_us": 22.7073486328125,
+      "us": 14.7691,
+      "MBU": 0.9234960908736929,
+      "native_us": 314.1312,
+      "native_e2e_us": 709.7445333333334,
+      "e2e_us": 167.03093333333334,
+      "limit_us": 22.732010192871094,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_batch_grid_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.8920666666666667,
-        "aiv_scalar_ratio": 0.11736666666666667,
+        "aiv_vec_ratio": 0.8978333333333334,
+        "aiv_scalar_ratio": 0.11136666666666667,
         "aiv_mte2_ratio": 0.0,
         "aiv_mte3_ratio": 0.0
       }
     },
     {
       "case": "tail",
-      "us": 28.726733333333335,
-      "MBU": 0.7359810085034986,
-      "native_us": 220.37013333333334,
-      "native_e2e_us": 379.6646666666667,
-      "e2e_us": 157.96706666666668,
-      "limit_us": 42.28466033935547,
+      "us": 28.796400000000002,
+      "MBU": 0.7349978478077963,
+      "native_us": 220.84363333333334,
+      "native_e2e_us": 382.1630666666667,
+      "e2e_us": 136.1007,
+      "limit_us": 42.33058404922485,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_single_grid_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.9636333333333333,
-        "aiv_scalar_ratio": 0.038233333333333334,
+        "aiv_vec_ratio": 0.9632666666666666,
+        "aiv_scalar_ratio": 0.0388,
         "aiv_mte2_ratio": 0.0,
         "aiv_mte3_ratio": 0.0
       }
     }
   ],
-  "fill_GBs": 1580.1474923475394,
+  "fill_GBs": 1578.433217984941,
   "passed": 6,
   "integration": [
     {
@@ -175,11 +175,11 @@
       "skipped_cases": []
     },
     "developer": {
-      "tests": 90,
+      "tests": 97,
       "skipped": 1,
       "errors": 0,
       "failures": 0,
-      "passed": 89,
+      "passed": 96,
       "failed_cases": [],
       "skipped_cases": [
         "test_weight_on_noncurrent_npu"
@@ -225,6 +225,13 @@
       "(8, 32, 60, 128) 0 0",
       "(48, 64, 90, 512) 0 0",
       "(24, 96, 40, 256) 0 0"
+    ],
+    "batch_vs_single": [
+      "(48, 60, 80, 1000, 3) 0 0",
+      "(48, 32, 48, 1152, 1) 0 0",
+      "(12, 26, 20, 104, 4) 0 0",
+      "(8, 10, 12, 40, 2) 0 0",
+      "(12, 30, 12, 224, 1) 0 0"
     ]
   }
 }

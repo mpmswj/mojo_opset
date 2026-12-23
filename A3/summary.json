@@ -1,149 +1,149 @@
 {
-  "commit": "8c103a774efaf8f44e8fed4b260c1814039251cf",
+  "commit": "b46b6928d77fb7915a6add845adf6eba6a76abe2",
   "cases": [
     {
       "case": "small",
-      "us": 4.567333333333334,
-      "MBU": 0.8294842104340377,
-      "native_us": 169.97666666666666,
-      "native_e2e_us": 668.2366666666667,
-      "e2e_us": 217.09633333333335,
-      "limit_us": 169.97666666666666,
+      "us": 4.462000000000001,
+      "MBU": 0.850422310754356,
+      "native_us": 169.73333333333332,
+      "native_e2e_us": 649.0553333333334,
+      "e2e_us": 214.681,
+      "limit_us": 169.73333333333332,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.4926333333333333,
-        "aiv_scalar_ratio": 0.49446666666666667,
-        "aiv_mte2_ratio": 0.2071,
-        "aiv_mte3_ratio": 0.13886666666666667
+        "aiv_vec_ratio": 0.4919,
+        "aiv_scalar_ratio": 0.4789,
+        "aiv_mte2_ratio": 0.23186666666666667,
+        "aiv_mte3_ratio": 0.14379999999999998
       }
     },
     {
       "case": "medium",
-      "us": 12.426666666666668,
-      "MBU": 0.4813753381819172,
-      "native_us": 310.8693333333333,
-      "native_e2e_us": 702.946,
-      "e2e_us": 277.007,
-      "limit_us": 9.969818115234375,
-      "passed": false,
+      "us": 9.433333333333334,
+      "MBU": 0.635135933704174,
+      "native_us": 306.40400000000005,
+      "native_e2e_us": 685.1006666666667,
+      "e2e_us": 201.62333333333333,
+      "limit_us": 9.985748291015625,
+      "passed": true,
       "kernels": 30,
       "kernel_names": [
-        "_single_kernel"
+        "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.7127666666666667,
-        "aiv_scalar_ratio": 0.23463333333333333,
-        "aiv_mte2_ratio": 0.2632333333333333,
-        "aiv_mte3_ratio": 0.0891
+        "aiv_vec_ratio": 0.8134333333333333,
+        "aiv_scalar_ratio": 0.26663333333333333,
+        "aiv_mte2_ratio": 0.24906666666666666,
+        "aiv_mte3_ratio": 0.16333333333333333
       }
     },
     {
       "case": "large",
-      "us": 56.98733333333333,
-      "MBU": 0.19419224344433542,
-      "native_us": 554.768,
-      "native_e2e_us": 895.4173333333333,
-      "e2e_us": 293.181,
-      "limit_us": 18.444163513183593,
+      "us": 28.665333333333333,
+      "MBU": 0.38667544780085156,
+      "native_us": 530.3453333333333,
+      "native_e2e_us": 874.968,
+      "e2e_us": 209.91166666666666,
+      "limit_us": 18.473634338378908,
       "passed": false,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.8995,
-        "aiv_scalar_ratio": 0.48296666666666666,
-        "aiv_mte2_ratio": 0.48956666666666665,
-        "aiv_mte3_ratio": 0.2532
+        "aiv_vec_ratio": 0.8756666666666667,
+        "aiv_scalar_ratio": 0.4880333333333333,
+        "aiv_mte2_ratio": 0.392,
+        "aiv_mte3_ratio": 0.5501666666666667
       }
     },
     {
       "case": "short_video",
-      "us": 6.348,
-      "MBU": 0.7538614831935256,
-      "native_us": 187.26933333333332,
-      "native_e2e_us": 628.113,
-      "e2e_us": 217.36633333333333,
-      "limit_us": 7.9758544921875,
+      "us": 6.3726666666666665,
+      "MBU": 0.752143400934329,
+      "native_us": 186.11933333333334,
+      "native_e2e_us": 701.057,
+      "e2e_us": 208.031,
+      "limit_us": 7.9885986328125,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.6427333333333334,
-        "aiv_scalar_ratio": 0.4812,
-        "aiv_mte2_ratio": 0.2497,
-        "aiv_mte3_ratio": 0.1866
+        "aiv_vec_ratio": 0.6383666666666666,
+        "aiv_scalar_ratio": 0.48006666666666664,
+        "aiv_mte2_ratio": 0.25356666666666666,
+        "aiv_mte3_ratio": 0.1864
       }
     },
     {
       "case": "large_video",
-      "us": 492.92333333333335,
-      "MBU": 0.8567691298065178,
-      "native_us": 1949.2273333333333,
-      "native_e2e_us": 2288.367,
-      "e2e_us": 707.725,
-      "limit_us": 703.8691589355469,
+      "us": 493.1573333333333,
+      "MBU": 0.8577309288869716,
+      "native_us": 1855.9573333333333,
+      "native_e2e_us": 2213.972333333333,
+      "e2e_us": 726.8533333333334,
+      "limit_us": 704.9938293457031,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.4187333333333333,
-        "aiv_scalar_ratio": 0.1947,
-        "aiv_mte2_ratio": 0.6956,
+        "aiv_vec_ratio": 0.4185333333333333,
+        "aiv_scalar_ratio": 0.19446666666666668,
+        "aiv_mte2_ratio": 0.6820333333333334,
         "aiv_mte3_ratio": 0.9929333333333333
       }
     },
     {
       "case": "multi_image",
-      "us": 18.712666666666667,
-      "MBU": 0.7778653201882247,
-      "native_us": 686.828,
-      "native_e2e_us": 1856.7023333333334,
-      "e2e_us": 356.6256666666667,
-      "limit_us": 24.259890747070312,
+      "us": 18.026,
+      "MBU": 0.8087868914280936,
+      "native_us": 678.0526666666667,
+      "native_e2e_us": 1836.5193333333334,
+      "e2e_us": 340.85333333333335,
+      "limit_us": 24.29865417480469,
       "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_batch_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.7304999999999999,
-        "aiv_scalar_ratio": 0.3202,
-        "aiv_mte2_ratio": 0.34476666666666667,
-        "aiv_mte3_ratio": 0.23666666666666666
+        "aiv_vec_ratio": 0.7631333333333333,
+        "aiv_scalar_ratio": 0.2844,
+        "aiv_mte2_ratio": 0.32880000000000004,
+        "aiv_mte3_ratio": 0.23763333333333334
       }
     },
     {
       "case": "tail",
-      "us": 60.71066666666666,
-      "MBU": 0.3720576697229682,
-      "native_us": 600.8933333333333,
-      "native_e2e_us": 1064.9513333333334,
-      "e2e_us": 253.898,
-      "limit_us": 45.17573833465576,
-      "passed": false,
+      "us": 44.65933333333333,
+      "MBU": 0.5065897603748141,
+      "native_us": 577.878,
+      "native_e2e_us": 915.51,
+      "e2e_us": 229.45133333333334,
+      "limit_us": 45.24792194366455,
+      "passed": true,
       "kernels": 30,
       "kernel_names": [
         "_packed_kernel"
       ],
       "ratios": {
-        "aiv_vec_ratio": 0.8862333333333333,
-        "aiv_scalar_ratio": 0.46503333333333335,
-        "aiv_mte2_ratio": 0.7663666666666666,
-        "aiv_mte3_ratio": 0.5774
+        "aiv_vec_ratio": 0.6757000000000001,
+        "aiv_scalar_ratio": 0.4325,
+        "aiv_mte2_ratio": 0.7598333333333334,
+        "aiv_mte3_ratio": 0.8078333333333334
       }
     }
   ],
-  "fill_GBs": 1479.023973112207,
-  "passed": 4,
+  "fill_GBs": 1476.664499271117,
+  "passed": 6,
   "integration": [
     {
       "dtype": "torch.float32",
@@ -175,11 +175,11 @@
       "skipped_cases": []
     },
     "developer": {
-      "tests": 90,
+      "tests": 97,
       "skipped": 0,
       "errors": 0,
       "failures": 0,
-      "passed": 90,
+      "passed": 97,
       "failed_cases": [],
       "skipped_cases": []
     },
@@ -223,6 +223,13 @@
       "(8, 32, 60, 128) 0 0",
       "(48, 64, 90, 512) 0 0",
       "(24, 96, 40, 256) 0 0"
+    ],
+    "batch_vs_single": [
+      "(48, 60, 80, 1000, 3) 0 0",
+      "(48, 32, 48, 1152, 1) 0 0",
+      "(12, 26, 20, 104, 4) 0 0",
+      "(8, 10, 12, 40, 2) 0 0",
+      "(12, 30, 12, 224, 1) 0 0"
     ]
   }
 }
