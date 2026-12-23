@@ -1,0 +1,228 @@
+{
+  "commit": "8c103a774efaf8f44e8fed4b260c1814039251cf",
+  "cases": [
+    {
+      "case": "small",
+      "us": 4.567333333333334,
+      "MBU": 0.8294842104340377,
+      "native_us": 169.97666666666666,
+      "native_e2e_us": 668.2366666666667,
+      "e2e_us": 217.09633333333335,
+      "limit_us": 169.97666666666666,
+      "passed": true,
+      "kernels": 30,
+      "kernel_names": [
+        "_packed_kernel"
+      ],
+      "ratios": {
+        "aiv_vec_ratio": 0.4926333333333333,
+        "aiv_scalar_ratio": 0.49446666666666667,
+        "aiv_mte2_ratio": 0.2071,
+        "aiv_mte3_ratio": 0.13886666666666667
+      }
+    },
+    {
+      "case": "medium",
+      "us": 12.426666666666668,
+      "MBU": 0.4813753381819172,
+      "native_us": 310.8693333333333,
+      "native_e2e_us": 702.946,
+      "e2e_us": 277.007,
+      "limit_us": 9.969818115234375,
+      "passed": false,
+      "kernels": 30,
+      "kernel_names": [
+        "_single_kernel"
+      ],
+      "ratios": {
+        "aiv_vec_ratio": 0.7127666666666667,
+        "aiv_scalar_ratio": 0.23463333333333333,
+        "aiv_mte2_ratio": 0.2632333333333333,
+        "aiv_mte3_ratio": 0.0891
+      }
+    },
+    {
+      "case": "large",
+      "us": 56.98733333333333,
+      "MBU": 0.19419224344433542,
+      "native_us": 554.768,
+      "native_e2e_us": 895.4173333333333,
+      "e2e_us": 293.181,
+      "limit_us": 18.444163513183593,
+      "passed": false,
+      "kernels": 30,
+      "kernel_names": [
+        "_packed_kernel"
+      ],
+      "ratios": {
+        "aiv_vec_ratio": 0.8995,
+        "aiv_scalar_ratio": 0.48296666666666666,
+        "aiv_mte2_ratio": 0.48956666666666665,
+        "aiv_mte3_ratio": 0.2532
+      }
+    },
+    {
+      "case": "short_video",
+      "us": 6.348,
+      "MBU": 0.7538614831935256,
+      "native_us": 187.26933333333332,
+      "native_e2e_us": 628.113,
+      "e2e_us": 217.36633333333333,
+      "limit_us": 7.9758544921875,
+      "passed": true,
+      "kernels": 30,
+      "kernel_names": [
+        "_packed_kernel"
+      ],
+      "ratios": {
+        "aiv_vec_ratio": 0.6427333333333334,
+        "aiv_scalar_ratio": 0.4812,
+        "aiv_mte2_ratio": 0.2497,
+        "aiv_mte3_ratio": 0.1866
+      }
+    },
+    {
+      "case": "large_video",
+      "us": 492.92333333333335,
+      "MBU": 0.8567691298065178,
+      "native_us": 1949.2273333333333,
+      "native_e2e_us": 2288.367,
+      "e2e_us": 707.725,
+      "limit_us": 703.8691589355469,
+      "passed": true,
+      "kernels": 30,
+      "kernel_names": [
+        "_packed_kernel"
+      ],
+      "ratios": {
+        "aiv_vec_ratio": 0.4187333333333333,
+        "aiv_scalar_ratio": 0.1947,
+        "aiv_mte2_ratio": 0.6956,
+        "aiv_mte3_ratio": 0.9929333333333333
+      }
+    },
+    {
+      "case": "multi_image",
+      "us": 18.712666666666667,
+      "MBU": 0.7778653201882247,
+      "native_us": 686.828,
+      "native_e2e_us": 1856.7023333333334,
+      "e2e_us": 356.6256666666667,
+      "limit_us": 24.259890747070312,
+      "passed": true,
+      "kernels": 30,
+      "kernel_names": [
+        "_batch_kernel"
+      ],
+      "ratios": {
+        "aiv_vec_ratio": 0.7304999999999999,
+        "aiv_scalar_ratio": 0.3202,
+        "aiv_mte2_ratio": 0.34476666666666667,
+        "aiv_mte3_ratio": 0.23666666666666666
+      }
+    },
+    {
+      "case": "tail",
+      "us": 60.71066666666666,
+      "MBU": 0.3720576697229682,
+      "native_us": 600.8933333333333,
+      "native_e2e_us": 1064.9513333333334,
+      "e2e_us": 253.898,
+      "limit_us": 45.17573833465576,
+      "passed": false,
+      "kernels": 30,
+      "kernel_names": [
+        "_packed_kernel"
+      ],
+      "ratios": {
+        "aiv_vec_ratio": 0.8862333333333333,
+        "aiv_scalar_ratio": 0.46503333333333335,
+        "aiv_mte2_ratio": 0.7663666666666666,
+        "aiv_mte3_ratio": 0.5774
+      }
+    }
+  ],
+  "fill_GBs": 1479.023973112207,
+  "passed": 4,
+  "integration": [
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        2432,
+        1152
+      ],
+      "passed": true,
+      "max_abs_error": 6.556510925292969e-06
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2432,
+        1152
+      ],
+      "passed": true,
+      "max_abs_error": 0.00390625
+    }
+  ],
+  "junit": {
+    "official": {
+      "tests": 27,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "passed": 27,
+      "failed_cases": [],
+      "skipped_cases": []
+    },
+    "developer": {
+      "tests": 90,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "passed": 90,
+      "failed_cases": [],
+      "skipped_cases": []
+    },
+    "provided-performance": {
+      "tests": 7,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "passed": 7,
+      "failed_cases": [],
+      "skipped_cases": []
+    },
+    "community-performance": {
+      "tests": 7,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "passed": 7,
+      "failed_cases": [],
+      "skipped_cases": []
+    },
+    "attached": {
+      "tests": 88,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 2,
+      "passed": 86,
+      "failed_cases": [
+        "test_detect_supported_soc[Ascend910_9382-npu.a2.910_9382]",
+        "test_detect_supported_soc[Ascend910_9391-npu.a2.910_9391]"
+      ],
+      "skipped_cases": []
+    }
+  },
+  "stress": {
+    "edge_cases_passed": 72,
+    "trials_per_shape": 300,
+    "repeat_log_rows": [
+      "(48, 60, 80, 1152) 0 0",
+      "(14, 38, 30, 384) 0 0",
+      "(8, 32, 60, 128) 0 0",
+      "(48, 64, 90, 512) 0 0",
+      "(24, 96, 40, 256) 0 0"
+    ]
+  }
+}
