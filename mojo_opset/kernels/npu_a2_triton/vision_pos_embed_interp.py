@@ -47,12 +47,21 @@ def _write_product(embed_ptr, output_ptr, pixel, index, weight, R: tl.constexpr,
 
 
 @triton.jit
-def _may_overflow(bits):
+def _larger_magnitude(left, right):
+    return tl.maximum(left, right)
+
+
+@triton.jit
+def _may_overflow(bits, REDUCE_FP16: tl.constexpr = False):
     # Any BF16 magnitude >= 2**125 (including Inf/NaN) has all four
     # high exponent bits set. Masking the rest makes the FP16 reduction
     # finite and avoids promoting the whole vector to int32 for tl.max.
     high = bits & tl.full((), 0x7800, tl.int16)
-    return tl.max(high.to(tl.float16, bitcast=True), 0) >= 32768.0
+    magnitude = high.to(tl.float16, bitcast=True)
+    if REDUCE_FP16:
+        # Avoid expanding the strip to FP32 for the final reduction.
+        return tl.reduce(magnitude, 0, _larger_magnitude) >= 32768.0
+    return tl.max(magnitude, 0) >= 32768.0
 
 
 @triton.jit
@@ -86,6 +95,87 @@ def _store_exact_pixels(embed_ptr, output_ptr, begin, end, w, hs, ws, G: tl.cons
     for pixel in range(begin, end):
         value = _bf16_pixel(embed_ptr, pixel, w, hs, ws, G, 2, D)
         tl.store(output_ptr + pixel * D + tl.arange(0, D), value)
+
+
+@triton.jit(do_not_specialize=["shape", "hs", "ws"])
+def _upsample_strips(embed_ptr, output_ptr, shape, hs, ws, G: tl.constexpr, D: tl.constexpr):
+    # With ws <= 3/5, the input floors for ten columns differ by at most
+    # six. One more source column covers the rightmost neighbor.
+    width: tl.constexpr = 10
+    span: tl.constexpr = 8
+    h = (shape >> 12) & 4095
+    w = shape & 4095
+    tiles = h * (w // width)
+    per_core = tl.cdiv(tiles, tl.num_programs(0))
+    begin = tl.program_id(0) * per_core
+    end = tl.minimum(begin + per_core, tiles)
+    # All lanes are replaced before each conversion. Reuse the workspace
+    # across rows and across the four ordered writes for a pixel.
+    products = tl.full((width * D,), 0.0, tl.float32)
+    bits = tl.full((span * D,), 0, tl.int16)
+    for group in range(begin // h, tl.cdiv(end, h)):
+        col = group * width
+        base = tl.minimum((col.to(tl.float32) * ws).to(tl.int32), G - span)
+        source = base * D + tl.arange(0, span * D)
+        first_row = tl.maximum(begin - group * h, 0)
+        stop = tl.minimum(end - group * h, h)
+        for row in range(first_row, stop):
+            v = row.to(tl.float32) * hs
+            top = v.to(tl.int32)
+            dy = v - top.to(tl.float32)
+            first = (row // 2 * w + row % 2 + col) * 2
+            for vertical in tl.static_range(2):
+                src_row = tl.minimum(top + vertical, G - 1)
+                block = tl.load(embed_ptr + src_row * G * D + source)
+                # A strip advances by at most one source row per step.
+                # Check each distinct top row once and the last bottom row.
+                if vertical == 0:
+                    previous = ((row - 1).to(tl.float32) * hs).to(tl.int32)
+                    if (row == first_row) | (top != previous):
+                        bits = bits | block.to(tl.int16, bitcast=True)
+                elif row + 1 == stop:
+                    bits = bits | block.to(tl.int16, bitcast=True)
+                table = block.to(tl.float32).reshape(span, D)
+                for side in tl.static_range(2):
+                    for j in tl.static_range(width):
+                        u = (col + j).to(tl.float32) * ws
+                        left = u.to(tl.int32)
+                        dx = u - left.to(tl.float32)
+                        bottom_right = dy * dx
+                        if vertical == 0 and side == 0:
+                            weight = (1.0 - dy) - (dx - bottom_right)
+                        elif vertical == 0:
+                            weight = dx - bottom_right
+                        elif side == 0:
+                            weight = dy - bottom_right
+                        else:
+                            weight = bottom_right
+                        index = tl.minimum(left + side, G - 1) - base
+                        sample = tl.extra.cann.extension.extract_slice(table, [index, 0], [1, D], [1, 1]).reshape(D)
+                        product = sample * _coefficient_fp32(weight)
+                        products = tl.extra.cann.extension.insert_slice(products, product, [j * D], [D], [1])
+                    rounded = products.to(tl.bfloat16).reshape(width // 2, 2 * D)
+                    dst = (
+                        output_ptr
+                        + first * D
+                        + tl.arange(0, width // 2)[:, None] * 4 * D
+                        + tl.arange(0, 2 * D)[None, :]
+                    )
+                    if vertical == 0 and side == 0:
+                        tl.store(dst, rounded)
+                    else:
+                        tl.atomic_add(dst, rounded, sem="relaxed")
+
+    # DMA adds can saturate or lose NaNs. Recompute affected strips with
+    # the same BF16 products and left-associated sums as the batch path.
+    if _may_overflow(bits, True):
+        for task in range(begin, end):
+            col = (task // h) * width
+            row = task % h
+            for j in range(width):
+                pixel = (row // 2 * w + row % 2 + col + j // 2 * 2) * 2 + j % 2
+                value = _bf16_pixel(embed_ptr, pixel, w, hs, ws, G, 2, D)
+                tl.store(output_ptr + pixel * D + tl.arange(0, D), value)
 
 
 @triton.jit
@@ -415,7 +505,22 @@ def vision_pos_embed_interp_batch_fwd(
             shape = (t << 24) | (h << 12) | w
             with torch.npu.device(embed_weight.device):
                 output = embed_weight.new_empty((t * h * w, d))
-                _packed_kernel[(min(h * w, get_num_cores()),)](
+                cores = get_num_cores()
+                # Wide, aligned channels amortize the cost of staging the strip.
+                if single_tiles and w % 10 == 0 and g >= 8 and 5 * (g - 1) <= 3 * (w - 1) and d >= 512 and d % 64 == 0:
+                    _upsample_strips[(min(h * w // 10, cores),)](
+                        embed_weight,
+                        output,
+                        shape,
+                        _scale(g, h),
+                        _scale(g, w),
+                        g,
+                        d,
+                        enable_fp_fusion=False,
+                        multibuffer=False,
+                    )
+                    return output
+                _packed_kernel[(min(h * w, cores),)](
                     embed_weight,
                     output,
                     shape,

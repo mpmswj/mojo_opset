@@ -162,6 +162,8 @@ def test_bf16_large_grid_generalization(rounding_backend, g, m, h, w, d):
     "g,h,w,d,kind",
     [
         (48, 60, 80, 1152, "random"),
+        (29, 36, 80, 640, "random"),
+        (29, 36, 80, 640, "last_qnan"),
         (8, 16, 8, 128, "mixed_zero"),
         (8, 16, 8, 128, "subnormals"),
         (48, 32, 48, 1152, "last_qnan"),
